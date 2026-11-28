@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brain Tumor Segmentation in 3D MRI | Md Minhajul Abedin</title>
+  <meta name="description" content="A comparison of three deep learning architectures that mark tumor regions in brain MRI scans.">
+  <meta property="og:title" content="Brain Tumor Segmentation in 3D MRI">
+  <meta property="og:description" content="A comparison of three deep learning architectures that mark tumor regions in brain MRI scans.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://minhajul99.github.io/projects/brain-tumor.html">
+  <meta property="og:image" content="https://minhajul99.github.io/assets/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md Minhajul Abedin, software development and machine learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='white'%3EMA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Minhajul Abedin</a>
+      <nav aria-label="Main"><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#education">Education</a><a href="../index.html#contact">Contact</a></nav>
+      <button id="weather" type="button" class="icon-btn" aria-label="Change weather effect">&#10052;&#xFE0E;</button>
+      <button id="theme" type="button" class="icon-btn" aria-label="Switch light or dark theme">&#9680;</button>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <div class="wrap">
+      <a class="link" href="../index.html#projects">&larr; All projects</a>
+      <h1>Brain Tumor Segmentation in 3D MRI</h1>
+      <p class="lead">A comparison of three deep learning architectures that mark tumor regions in brain MRI scans.</p>
+      <dl class="facts"><div><dt>Context</dt><dd>Computer Vision course, Winter 2026</dd></div><div><dt>Team</dt><dd>3 members</dd></div><div><dt>My work</dt><dd>Data preprocessing, model training, evaluation with Grad-CAM, report writing</dd></div><div><dt>Tools</dt><dd>PyTorch, MONAI, Grad-CAM</dd></div></dl>
+      <h2>Problem</h2>
+      <p>Outlining a tumor by hand is slow, and specialists do not always agree. The task is to label each point of a 3D scan
+        across three regions: whole tumor, tumor core and enhancing tumor. The classes are very unbalanced,
+        because background makes up most of each scan.</p>
+
+      <h2>Approach</h2>
+      <ul>
+        <li>Used the BraTS 2021 dataset: 1,251 cases, each with four MRI sequences, split 80/10/10.</li>
+        <li>Normalized each scan per patient and per sequence, cropped to the region of interest and augmented the training data.</li>
+        <li>Trained 3D U-Net, Attention U-Net and Swin UNETR for 100 epochs on an NVIDIA A100, with a Dice and cross-entropy loss.</li>
+        <li>Measured overlap (Dice) and boundary error (HD95), and used Grad-CAM to see where each model looked.</li>
+      </ul>
+
+      <h2>Results</h2>
+      <p>Dice score, where higher is better:</p>
+      <div class="table"><table><thead><tr><th scope="col">Model</th><th scope="col">Whole tumor</th><th scope="col">Tumor core</th><th scope="col">Enhancing</th><th scope="col">Parameters</th></tr></thead><tbody><tr><th scope="row">Attention U-Net</th><td>0.9352</td><td>0.9077</td><td>0.8649</td><td>19.6 M</td></tr><tr><th scope="row">3D U-Net</th><td>0.9312</td><td>0.9013</td><td>0.8593</td><td>19.1 M</td></tr><tr><th scope="row">Swin UNETR</th><td>0.9265</td><td>0.8799</td><td>0.8488</td><td>62.2 M</td></tr></tbody></table></div>
+      <figure><img src="../assets/img/brain-comparison.jpg" alt="Bar charts of Dice score and Hausdorff distance for the three models" width="1400" height="525" loading="lazy"><figcaption>Dice and HD95 for the three models.</figcaption></figure>
+      <figure><img src="../assets/img/brain-tumor.jpg" alt="Grad-CAM heatmaps above predicted tumor regions on an MRI slice" width="1200" height="733" loading="lazy"><figcaption>Grad-CAM heatmaps (top) and predicted regions (bottom) from Attention U-Net.</figcaption></figure>
+
+      <h2>What we learned</h2>
+      <ul>
+        <li>Attention gates gave small but consistent Dice gains for about 0.5 million extra parameters.</li>
+        <li>The larger transformer model did not win. Limited data and training time are the likely reasons.</li>
+        <li>Attention did not help everywhere: plain U-Net had a better boundary error on enhancing tumor (1.78 mm against 2.30 mm).</li>
+      </ul>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li>One fixed data split, without cross-validation.</li>
+        <li>No post-processing of predictions.</li>
+        <li>Grad-CAM was examined on a single case.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Minhajul99/Brain_Tumor_Segmentation" target="_blank" rel="noopener">Code on GitHub</a>
+        <a class="btn" href="fraud-detection.html">Next: Fraud Detection &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="wrap">&copy; <span id="year">2026</span> Md Minhajul Abedin</div></footer>
+  <script src="../script.js"></script>
+  <script src="../weather.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-Time Fraud Detection on AWS | Md Minhajul Abedin</title>
+  <meta name="description" content="Three serverless pipelines around one model, compared for latency, throughput and cost.">
+  <meta property="og:title" content="Real-Time Fraud Detection on AWS">
+  <meta property="og:description" content="Three serverless pipelines around one model, compared for latency, throughput and cost.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://minhajul99.github.io/projects/fraud-detection.html">
+  <meta property="og:image" content="https://minhajul99.github.io/assets/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md Minhajul Abedin, software development and machine learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='white'%3EMA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Minhajul Abedin</a>
+      <nav aria-label="Main"><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#education">Education</a><a href="../index.html#contact">Contact</a></nav>
+      <button id="weather" type="button" class="icon-btn" aria-label="Change weather effect">&#10052;&#xFE0E;</button>
+      <button id="theme" type="button" class="icon-btn" aria-label="Switch light or dark theme">&#9680;</button>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <div class="wrap">
+      <a class="link" href="../index.html#projects">&larr; All projects</a>
+      <h1>Real-Time Fraud Detection on AWS</h1>
+      <p class="lead">Three serverless pipelines around one model, compared for latency, throughput and cost.</p>
+      <dl class="facts"><div><dt>Context</dt><dd>Cloud Computing course, Winter 2026</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>My work</dt><dd>Model training, pipeline design, deployment, experiments and report</dd></div><div><dt>Tools</dt><dd>LightGBM, AWS Lambda, SQS, S3, DynamoDB, EventBridge</dd></div></dl>
+      <h2>Problem</h2>
+      <p>A fraud model is only useful if its answer arrives in time at an acceptable cost. The question was how the design of a
+        serverless pipeline changes latency, throughput and cost when the model stays the same.</p>
+
+      <h2>Approach</h2>
+      <ul>
+        <li>Trained a LightGBM classifier on the IEEE-CIS dataset with 427 features and a 3.5% fraud rate.</li>
+        <li>Built a scheduled batch pipeline, a per-event streaming pipeline and a micro-batch streaming pipeline.</li>
+        <li>Sent 1,000 transactions through each pipeline, then varied batch size, traffic bursts, enrichment and cold starts.</li>
+      </ul>
+      <figure class="narrow"><img src="../assets/img/fraud-architecture.jpg" alt="Architecture diagram of the batch, per-event and micro-batch pipelines" width="1400" height="1102" loading="lazy"><figcaption>The three pipelines.</figcaption></figure>
+
+      <h2>Results</h2>
+      <div class="table"><table><thead><tr><th scope="col">Design</th><th scope="col">Strength</th><th scope="col">Measured</th></tr></thead><tbody><tr><th scope="row">Per-event</th><td>Lowest latency</td><td>14.9 ms median, 65.5 ms at p95</td></tr><tr><th scope="row">Micro-batch</th><td>Throughput at batch size 10</td><td>14.76 transactions per second, 68 ms median</td></tr><tr><th scope="row">Batch</th><td>Lowest cost</td><td>$1.46 per million transactions</td></tr></tbody></table></div>
+      <p>Detection quality was the same in all three: recall 0.82, precision 0.25, PR-AUC 0.67.
+        The low precision means many flagged transactions were not fraud.</p>
+      <figure><img src="../assets/img/fraud-latency.jpg" alt="Latency percentiles and model scoring time for the pipelines" width="1200" height="511" loading="lazy"><figcaption>End-to-end latency and model scoring time.</figcaption></figure>
+
+      <h2>What I learned</h2>
+      <ul>
+        <li>Traffic bursts raised median latency 74 times compared with a controlled rate.</li>
+        <li>A cold start took about 5.7 seconds, mostly loading the model from S3.</li>
+        <li>Lambda package size limits shaped the design, and I moved from the proposed Kinesis streams to SQS.</li>
+      </ul>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li>Identity enrichment was simulated with a fixed delay.</li>
+        <li>All experiments ran in one AWS region.</li>
+        <li>Cost estimates exclude data transfer.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Minhajul99/Fraud-Detection" target="_blank" rel="noopener">Code on GitHub</a>
+        <a class="btn" href="auctionedge.html">Next: AuctionEdge &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="wrap">&copy; <span id="year">2026</span> Md Minhajul Abedin</div></footer>
+  <script src="../script.js"></script>
+  <script src="../weather.js"></script>
+</body>
+</html>

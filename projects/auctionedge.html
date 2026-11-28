@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AuctionEdge: Verified Auction Platform | Md Minhajul Abedin</title>
+  <meta name="description" content="A real-time auction application, built to study how to verify software where many users change the same data at once.">
+  <meta property="og:title" content="AuctionEdge: Verified Auction Platform">
+  <meta property="og:description" content="A real-time auction application, built to study how to verify software where many users change the same data at once.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://minhajul99.github.io/projects/auctionedge.html">
+  <meta property="og:image" content="https://minhajul99.github.io/assets/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md Minhajul Abedin, software development and machine learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='white'%3EMA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Minhajul Abedin</a>
+      <nav aria-label="Main"><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#education">Education</a><a href="../index.html#contact">Contact</a></nav>
+      <button id="weather" type="button" class="icon-btn" aria-label="Change weather effect">&#10052;&#xFE0E;</button>
+      <button id="theme" type="button" class="icon-btn" aria-label="Switch light or dark theme">&#9680;</button>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <div class="wrap">
+      <a class="link" href="../index.html#projects">&larr; All projects</a>
+      <h1>AuctionEdge: Verified Auction Platform</h1>
+      <p class="lead">A real-time auction application, built to study how to verify software where many users change the same data at once.</p>
+      <dl class="facts"><div><dt>Context</dt><dd>Software Verification and Validation course, 2026</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>My work</dt><dd>Design, full-stack development with Claude as AI assistant, test strategy and report</dd></div><div><dt>Tools</dt><dd>FastAPI, PostgreSQL, React, pytest, Hypothesis, mutmut, Docker</dd></div></dl>
+      <h2>Problem</h2>
+      <p>Two bids can arrive within milliseconds, and one user can try to spend the same money twice. A single ordinary test
+        cannot show these faults. The system must never lose a higher bid, and held funds must never exceed a wallet balance.</p>
+
+      <h2>Approach</h2>
+      <ul>
+        <li>Kept bidding and wallet rules separate from database and API code, so each layer could be tested on its own.</li>
+        <li>Used row locks with a fixed lock order for bids and wallet holds.</li>
+        <li>Layered unit, property-based, integration, concurrency and system tests, then checked them with mutation testing.</li>
+        <li>Reviewed AI-generated changes against the test suite instead of trusting them.</li>
+      </ul>
+      <figure class="narrow"><img src="../assets/img/auctionedge.jpg" alt="AuctionEdge page listing live auctions" width="1097" height="974" loading="lazy"><figcaption>The live auctions page.</figcaption></figure>
+
+      <h2>Results</h2>
+      <ul>
+        <li>188 automated tests, all passing.</li>
+        <li>99% branch coverage on the core business logic.</li>
+        <li>All 100 mutants in the bidding and wallet logic were caught.</li>
+      </ul>
+      <p>Eight bidders competing at once, under two locking strategies:</p>
+      <div class="table"><table><thead><tr><th scope="col">Strategy</th><th scope="col">Bids accepted</th><th scope="col">Serialization conflicts</th><th scope="col">Clean rejections</th></tr></thead><tbody><tr><th scope="row">Row lock</th><td>2</td><td>0</td><td>6</td></tr><tr><th scope="row">Serializable</th><td>2</td><td>4 to 6</td><td>0 to 2</td></tr></tbody></table></div>
+
+      <h2>Defects found</h2>
+      <ul>
+        <li>Sending NaN or Infinity as a number crashed the server. Boundary fuzzing found it.</li>
+        <li>System testing showed that the test email domain was rejected by real registration.</li>
+        <li>Exploratory testing found a "Pay Now" button that stayed after payment.</li>
+        <li>Exploratory testing also found that a very long title broke the item page layout.</li>
+      </ul>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li>The mutation result covers bidding and wallet logic only, not the whole codebase.</li>
+        <li>Concurrency tests ran on a single machine.</li>
+        <li>Serializable mode has no automatic retry, so a conflicting bid is lost.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Minhajul99/Auction-Edge" target="_blank" rel="noopener">Code on GitHub</a>
+        <a class="btn" href="brain-tumor.html">Next: Brain Tumor Segmentation &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="wrap">&copy; <span id="year">2026</span> Md Minhajul Abedin</div></footer>
+  <script src="../script.js"></script>
+  <script src="../weather.js"></script>
+</body>
+</html>
