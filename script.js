@@ -13,6 +13,8 @@ const buttons = document.querySelectorAll('[data-filter]');
 buttons.forEach(button => button.addEventListener('click', () => {
   const filter = button.dataset.filter;
   buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  // A filter searches every project, including the ones behind "See all".
+  document.querySelector('#projects .grid').classList.toggle('filtered', filter !== 'all');
   document.querySelectorAll('[data-tags]').forEach(item => {
     item.hidden = filter !== 'all' && !item.dataset.tags.split(' ').includes(filter);
   });
@@ -53,4 +55,19 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
   tilt('.skills > div', 16, 16);
   // Education rows are wide, so they turn less.
   tilt('#education .timeline > li', 10, 4);
+}
+
+// "See all projects" shows the extra project cards.
+const seeAll = document.getElementById('see-all');
+if (seeAll) {
+  const grid = document.querySelector('#projects .grid');
+  const total = grid.querySelectorAll('.card').length;
+  const label = open => { seeAll.textContent = open ? 'Show fewer projects' : `See all projects (${total})`; };
+  label(false);
+  seeAll.addEventListener('click', () => {
+    const open = grid.classList.toggle('show-all');
+    seeAll.setAttribute('aria-expanded', String(open));
+    label(open);
+    if (!open && grid.getBoundingClientRect().bottom < 0) grid.scrollIntoView({ block: 'end' });
+  });
 }

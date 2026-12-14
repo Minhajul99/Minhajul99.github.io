@@ -129,7 +129,7 @@
           <button type="button" data-filter="data" aria-pressed="false">Data &amp; Visualization</button>
         </div>
 
-        <div class="grid">
+        <div class="grid" id="project-grid">
           <article class="card" data-tags="ml">
             <img src="assets/img/brain-tumor.jpg" alt="Grad-CAM heatmaps and predicted tumour regions on a brain MRI slice" loading="lazy" width="1200" height="733">
             <div class="body">
@@ -199,15 +199,67 @@
               <p class="result">Delivered in four iterations with documented architecture and APIs.</p>
               <ul class="tags"><li>Next.js</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
             </div>
-          </article>        </div>
+          </article>
+
+          <article class="card extra" data-tags="ml">
+            <img src="assets/img/diabetes-roc.jpg" alt="ROC curve of the tuned Random Forest diabetes model with AUC 0.94" loading="lazy" width="448" height="434">
+            <div class="body">
+              <p class="meta">Healthcare ML · Team of 2 · 2025</p>
+              <h3>Diabetes Risk Prediction</h3>
+              <p>Predicts diabetes from 8 clinical features in the 768-record PIMA dataset. Treated impossible zero values as missing, then compared Logistic Regression, SVM, Random Forest, Gradient Boosting and a Keras neural network.</p>
+              <p class="result">Tuned Random Forest: 87% accuracy, 0.88 recall, ROC-AUC 0.94 on the test split.</p>
+              <ul class="tags"><li>scikit-learn</li><li>Keras</li><li>Keras Tuner</li><li>pandas</li></ul>
+              <a class="link" href="https://github.com/Minhajul99/Diabetes-Prediction" target="_blank" rel="noopener">Code on GitHub →</a>
+            </div>
+          </article>
+
+          <article class="card extra" data-tags="data">
+            <img src="assets/img/australian-weather.jpg" alt="Choropleth map of an extreme weather score by Australian state with weather stations" loading="lazy" width="1070" height="485">
+            <div class="body">
+              <p class="meta">Data Visualization · 2025</p>
+              <h3>Australian Weather Analysis</h3>
+              <p>Explored 99,516 daily weather observations across Australian stations, then built three interactive views: a Plotly choropleth of extreme weather by state, a D3.js wind pattern map and an animated D3.js rainfall radar.</p>
+              <p class="result">Three interactive visuals for spotting regional rainfall, wind and storm patterns.</p>
+              <ul class="tags"><li>Plotly</li><li>D3.js</li><li>pandas</li><li>Seaborn</li></ul>
+              <a class="link" href="https://github.com/Minhajul99/Australian-Weather-Analysis" target="_blank" rel="noopener">Code on GitHub →</a>
+            </div>
+          </article>
+
+          <article class="card extra" data-tags="ml data">
+            <img src="assets/img/crop-prediction.jpg" alt="Bar chart comparing the accuracy of five crop classification models" loading="lazy" width="846" height="463">
+            <div class="body">
+              <p class="meta">Agricultural ML · 2022</p>
+              <h3>Crop Prediction from Weather Data</h3>
+              <p>Classifies 4,159 daily weather records from Satkhira, Bangladesh (2010 onward) into 5 crop classes using rainfall, temperature, humidity, dew and wind. Compared Decision Tree, Naive Bayes, SVM, KNN and Random Forest.</p>
+              <p class="result">Random Forest: 94.1% test accuracy, 92.7% mean 5-fold cross-validation accuracy.</p>
+              <ul class="tags"><li>scikit-learn</li><li>Random Forest</li><li>pandas</li><li>Seaborn</li></ul>
+              <a class="link" href="https://github.com/Minhajul99/Crop-Prediction" target="_blank" rel="noopener">Code on GitHub →</a>
+            </div>
+          </article>
+
+          <article class="card extra" data-tags="ml">
+            <img src="assets/img/heart-disease.jpg" alt="Bar chart of cross-validated accuracy, precision, recall and F1 for heart disease prediction" loading="lazy" width="547" height="483">
+            <div class="body">
+              <p class="meta">Healthcare ML · Course project · 2024</p>
+              <h3>Heart Disease Prediction</h3>
+              <p>End-to-end classification on 303 UCI patient records with 13 clinical features. Compared Logistic Regression, KNN and Random Forest, then tuned them with randomized and grid search.</p>
+              <p class="result">Tuned Logistic Regression: 88.5% test accuracy; 5-fold cross-validated recall 92.1%, F1 86.7%.</p>
+              <ul class="tags"><li>scikit-learn</li><li>Logistic Regression</li><li>pandas</li><li>Matplotlib</li></ul>
+              <a class="link" href="https://github.com/Minhajul99/Heart-Disease-Prediction" target="_blank" rel="noopener">Code on GitHub →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="see-all">
+          <button type="button" class="btn" id="see-all" aria-expanded="false" aria-controls="project-grid">See all projects</button>
+          <a class="link" href="https://github.com/Minhajul99?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub →</a>
+        </div>
 
         <h3 class="more-title">More work</h3>
         <ul class="more">
           <li data-tags="ml sw"><a href="https://github.com/Minhajul99/Myagent" target="_blank" rel="noopener">Local Offline AI Agent</a><span>Local language model agent (Ollama) with file, shell and PDF search tools. It asks before risky actions.</span></li>
           <li data-tags="ml sw"><a href="https://github.com/Minhajul99/Virtual-Paint-Brush" target="_blank" rel="noopener">Virtual Paintbrush</a><span>Touch-free webcam drawing with hand gesture tracking in OpenCV and MediaPipe. Team of 2.</span></li>
-          <li data-tags="data"><a href="https://github.com/Minhajul99/Australian-Weather-Analysis" target="_blank" rel="noopener">Australian Weather Analysis</a><span>Geospatial and time-series visualization with GeoPandas, Plotly and D3.js.</span></li>
           <li data-tags="ml"><a href="https://github.com/Minhajul99/Dog-Vision-Deep-Learning" target="_blank" rel="noopener">Dog Breed Classification</a><span>120-breed image classifier using TensorFlow transfer learning with MobileNetV2.</span></li>
-          <li data-tags="ml"><a href="https://github.com/Minhajul99/Diabetes-Prediction" target="_blank" rel="noopener">Diabetes Risk Prediction</a><span>Data cleaning, model comparison and tuning with scikit-learn and Keras.</span></li>
           <li data-tags="ml"><a href="https://github.com/Minhajul99/Automatic-License-Plate-Detection-with-Image-Processing" target="_blank" rel="noopener">License Plate Recognition</a><span>MATLAB image processing pipeline with template matching and OCR.</span></li>
         </ul>
       </div>

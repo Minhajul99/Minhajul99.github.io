@@ -285,3 +285,9 @@ footer { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--mute
   .certs li { transition: none; }
   .certs li:hover, .certs li:focus-within { transform: none; }
 }
+
+/* "See all projects": extra cards stay hidden until the button is pressed. */
+.grid:not(.show-all):not(.filtered) .card.extra { display: none; }
+.see-all { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.5rem; margin-top: 1.75rem; }
+.see-all .btn { cursor: pointer; font-family: inherit; }
+.see-all .link { margin-top: 0; }
