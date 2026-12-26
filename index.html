@@ -179,16 +179,16 @@
           </article>
 
           <article class="card" data-tags="ml sw data">
-            <div class="cover" aria-hidden="true"><code>fire: Kingston, NL (Aug 2025)<br>inputs: Sentinel-2 + Sentinel-1<br>output: severity, affected assets</code></div>
+            <div class="cover" aria-hidden="true"><code>fire: Kingston, NL (Aug 2025)<br>area: 95.7 km², 30 tiles, ~4 min<br>output: severity, buildings, recovery</code></div>
             <div class="body">
               <p class="meta">Geospatial ML · Solo · In progress</p>
               <h3>TerraScan: Wildfire Damage Mapping</h3>
-              <p>A web platform for a fast first estimate after a wildfire: burn severity from Sentinel-2 with a U-Net, an early burned area from Sentinel-1 radar through smoke, and the buildings and roads likely affected.</p>
+              <p>A web app for a fast first estimate after a wildfire: burn severity from Sentinel-2, burned area from Sentinel-1 radar through smoke, likely affected buildings and roads, and recovery each summer.</p>
               <ol class="steps" aria-label="Project progress">
-                <li class="done">Data</li><li class="done">Labels</li><li class="now" aria-current="step">Models</li><li>App</li><li>Cloud</li>
+                <li class="done">Data</li><li class="done">Labels</li><li class="done">Models</li><li class="done">App</li><li class="now" aria-current="step">Cloud</li>
               </ol>
-              <p class="result">373 fires picked across Canada, 43 of them in Newfoundland and Labrador held out for testing. Next: the first U-Net run.</p>
-              <ul class="tags"><li>PyTorch</li><li>Sentinel-1/2</li><li>PostGIS</li><li>Azure</li></ul>
+              <p class="result">Test mIoU on 43 held-out NL fires: optical U-Net 0.567 (Random Forest 0.558), radar U-Net 0.547 (threshold 0.310).</p>
+              <ul class="tags"><li>PyTorch</li><li>FastAPI</li><li>PostGIS</li><li>React</li></ul>
               <a class="link" href="https://github.com/Minhajul99/TerraScan" target="_blank" rel="noopener">Code on GitHub →</a>
             </div>
           </article>
